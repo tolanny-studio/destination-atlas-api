@@ -10,9 +10,22 @@ const data: Destination[] = destinations;
 const port: number = 5000;
 
 const server = http.createServer((req, res) => {
-  res.end("Hello Dearie!");
+
+  res.setHeader("Content-Type", "application/json");
+
+  const url = new URL(req.url ?? "/", `http://${req.headers.host}`);
+
+  try {
+    // implement initial destinations GET endpoint
+    if (req.method === "GET" && url.pathname === "/api") {
+      res.statusCode = 200;
+      res.end(JSON.stringify(data));
+    }
+  } catch (error) {
+    throw new Error(`Error: ${error}`);
+  }
 });
 
 server.listen(port, () => {
-  log(`AServer running on port ${port}`);
+  log(`Server running on port ${port}`);
 });
