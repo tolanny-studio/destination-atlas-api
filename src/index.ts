@@ -3,6 +3,7 @@ import http from "node:http";
 import destinations from "./data/destinations.json" with { type: "json" };
 import { type Destination } from "./interfaces/destination.interface.js";
 import sendResponseJSON from "./utils/sendResponseJSON.js";
+import { URLFilter } from "./utils/getDataByPathParams.js";
 
 const log = (s: unknown) => console.log(s);
 
@@ -22,12 +23,9 @@ const server = http.createServer((req, res) => {
       req.method === "GET" &&
       url.pathname.startsWith("/api/continent")
     ) {
-      log(url.pathname);
       const continent = url.pathname.split("/").pop();
 
-      const continents = data.filter((c) => {
-        return c.continent.toLowerCase() === continent?.toLowerCase();
-      });
+      const continents = URLFilter(data, "continent", continent ?? "");
       sendResponseJSON(res, 200, continents);
     } else if (
       //implement destinations GET country endpoint
@@ -36,9 +34,7 @@ const server = http.createServer((req, res) => {
     ) {
       const country = url.pathname.split("/").pop();
 
-      const countries = data.filter(
-        (c) => c.country.toLowerCase() === country?.toLowerCase(),
-      );
+      const countries = URLFilter(data, "country", country ?? "");
       sendResponseJSON(res, 200, countries);
     }
   } catch (error) {
