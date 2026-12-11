@@ -1,0 +1,6 @@
+import { ServerResponse } from "node:http";
+export default (res: ServerResponse, statusCode: number, payload: unknown) => {
+  res.setHeader("Content-Type", "application/json");
+  res.statusCode = statusCode;
+  res.end(JSON.stringify(payload));
+};

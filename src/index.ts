@@ -2,6 +2,7 @@ import http from "node:http";
 
 import destinations from "./data/destinations.json" with { type: "json" };
 import { type Destination } from "./interfaces/destination.interface.js";
+import sendResponseJSON from "./utils/sendResponseJSON.js";
 
 const log = (s: unknown) => console.log(s);
 
@@ -10,15 +11,12 @@ const data: Destination[] = destinations;
 const port: number = 5000;
 
 const server = http.createServer((req, res) => {
-  res.setHeader("Content-Type", "application/json");
-
   const url = new URL(req.url ?? "/", `http://${req.headers.host}`);
 
   try {
     // implement initial destinations GET endpoint
     if (req.method === "GET" && url.pathname === "/api") {
-      res.statusCode = 200;
-      res.end(JSON.stringify(data));
+      sendResponseJSON(res, 200, data);
     } else if (
       //implement destinations GET continent endpoint
       req.method === "GET" &&
@@ -30,9 +28,7 @@ const server = http.createServer((req, res) => {
       const continents = data.filter((c) => {
         return c.continent.toLowerCase() === continent?.toLowerCase();
       });
-      res.setHeader("Content-Type", "application/json");
-      res.statusCode = 200;
-      res.end(JSON.stringify(continents));
+      sendResponseJSON(res, 200, continents);
     }
   } catch (error) {
     throw new Error(`Error: ${error}`);
