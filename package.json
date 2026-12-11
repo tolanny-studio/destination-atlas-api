@@ -1,0 +1,19 @@
+{
+  "name": "destination-atlas-api",
+  "version": "1.0.0",
+  "description": "A REST API for exploring destinations around the world, built with Node.js and TypeScript.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "nodejs",
+    "typescript",
+    "rest-api",
+    "destinations"
+  ],
+  "author": "",
+  "license": "MIT"
+}
