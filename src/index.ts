@@ -29,6 +29,17 @@ const server = http.createServer((req, res) => {
         return c.continent.toLowerCase() === continent?.toLowerCase();
       });
       sendResponseJSON(res, 200, continents);
+    } else if (
+      //implement destinations GET country endpoint
+      req.method === "GET" &&
+      url.pathname.startsWith("/api/country")
+    ) {
+      const country = url.pathname.split("/").pop();
+
+      const countries = data.filter(
+        (c) => c.country.toLowerCase() === country?.toLowerCase(),
+      );
+      sendResponseJSON(res, 200, countries);
     }
   } catch (error) {
     throw new Error(`Error: ${error}`);
