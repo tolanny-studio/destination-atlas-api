@@ -17,7 +17,20 @@ const server = http.createServer((req, res) => {
   try {
     // implement initial destinations GET endpoint
     if (req.method === "GET" && url.pathname === "/api") {
-      sendResponseJSON(res, 200, data);
+      let destination = data;
+      const queryParams = Object.fromEntries(url.searchParams);
+      const { country, continent, is_open_to_public } = queryParams;
+
+      if (country) destination = URLFilter(destination, "country", country);
+      if (continent)
+        destination = URLFilter(destination, "continent", continent);
+      if (is_open_to_public)
+        destination = URLFilter(
+          destination,
+          "is_open_to_public",
+          is_open_to_public,
+        );
+      sendResponseJSON(res, 200, destination);
     } else if (
       //implement destinations GET continent endpoint
       req.method === "GET" &&
