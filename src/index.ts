@@ -10,7 +10,6 @@ const data: Destination[] = destinations;
 const port: number = 5000;
 
 const server = http.createServer((req, res) => {
-
   res.setHeader("Content-Type", "application/json");
 
   const url = new URL(req.url ?? "/", `http://${req.headers.host}`);
@@ -20,6 +19,20 @@ const server = http.createServer((req, res) => {
     if (req.method === "GET" && url.pathname === "/api") {
       res.statusCode = 200;
       res.end(JSON.stringify(data));
+    } else if (
+      //implement destinations GET continent endpoint
+      req.method === "GET" &&
+      url.pathname.startsWith("/api/continent")
+    ) {
+      log(url.pathname);
+      const continent = url.pathname.split("/").pop();
+
+      const continents = data.filter((c) => {
+        return c.continent.toLowerCase() === continent?.toLowerCase();
+      });
+      res.setHeader("Content-Type", "application/json");
+      res.statusCode = 200;
+      res.end(JSON.stringify(continents));
     }
   } catch (error) {
     throw new Error(`Error: ${error}`);
