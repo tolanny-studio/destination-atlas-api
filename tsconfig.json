@@ -10,8 +10,9 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    "noEmitOnError": true
+    "noEmitOnError": true,
+    "resolveJsonModule": true,
+    "types":["node"]
   },
-  "include": ["src"],
-  "resolveJsonModule": true
+  "include": ["src"]
 }
